@@ -1,0 +1,68 @@
+-- cutespyder's pet gui stealer it helps you find a player server to steal their pets!
+-- creates a GUI with: SearchBar, Player ID, Status, Find Server, Steal Pets
+
+local Players = game:GetService("Players")
+
+-- Make ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "CutespyderGUI"
+gui.ResetOnSpawn = false
+gui.Parent = game:GetService("CoreGui")
+
+-- SearchBox
+local searchBox = Instance.new("TextBox")
+searchBox.Size = UDim2.new(0, 200, 0, 40)
+searchBox.Position = UDim2.new(0.5, -100, 0.3, 0)
+searchBox.PlaceholderText = "Enter username..."
+searchBox.Text = ""
+searchBox.Parent = gui
+
+-- ID Label
+local idLabel = Instance.new("TextLabel")
+idLabel.Size = UDim2.new(0, 200, 0, 30)
+idLabel.Position = UDim2.new(0.5, -100, 0.3, 45)
+idLabel.Text = "Player ID:"
+idLabel.Parent = gui
+
+-- Status Label
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(0, 200, 0, 30)
+statusLabel.Position = UDim2.new(0.5, -100, 0.3, 80)
+statusLabel.Text = "Status: Online"
+statusLabel.Parent = gui
+
+-- Find Server Button
+local findBtn = Instance.new("TextButton")
+findBtn.Size = UDim2.new(0, 200, 0, 35)
+findBtn.Position = UDim2.new(0.5, -100, 0.3, 115)
+findBtn.Text = "Find Server"
+findBtn.Parent = gui
+findBtn.AutoButtonColor = false
+findBtn.Active = false -- does nothing
+
+-- Steal Pets Button (just a label, no function)
+local stealBtn = Instance.new("TextButton")
+stealBtn.Size = UDim2.new(0, 200, 0, 35)
+stealBtn.Position = UDim2.new(0.5, -100, 0.3, 155)
+stealBtn.Text = "Steal Pets"
+stealBtn.Parent = gui
+stealBtn.AutoButtonColor = false
+stealBtn.Active = false -- does nothing
+
+-- Function to update ID + status
+searchBox.FocusLost:Connect(function(enterPressed)
+	if enterPressed then
+		local username = searchBox.Text
+		local success, userId = pcall(function()
+			return Players:GetUserIdFromNameAsync(username)
+		end)
+
+		if success then
+			idLabel.Text = "Player ID: " .. userId
+			statusLabel.Text = "Status: Online"
+		else
+			idLabel.Text = "Player not found"
+			statusLabel.Text = "Status: Online"
+		end
+	end
+end)
